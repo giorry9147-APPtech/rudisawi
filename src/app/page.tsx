@@ -1,65 +1,149 @@
-import Image from "next/image";
+import CategoryCard from "@/components/CategoryCard";
+import CTASection from "@/components/CTASection";
+import Hero from "@/components/Hero";
+import ProductSliderCard from "@/components/ProductSliderCard";
+import ProjectCard from "@/components/ProjectCard";
+import SectionTitle from "@/components/SectionTitle";
+import { categoryCards, featuredProducts } from "@/data/catalog";
+
+// const whyRudisa = [
+//   {
+//     icon: "✦",
+//     title: "Persoonlijk interieuradvies",
+//     description:
+//       "We luisteren naar uw wensen en vertalen die naar een interieur dat bij uw leven past.",
+//   },
+//   {
+//     icon: "◆",
+//     title: "Kwaliteit en vakmanschap",
+//     description:
+//       "Selectie van hoogwaardige merken en materialen met oog voor afwerking en comfort.",
+//   },
+//   {
+//     icon: "▣",
+//     title: "Complete woninginrichting",
+//     description:
+//       "Van woonkamer tot raambekleding: alles wordt op elkaar afgestemd tot een geheel.",
+//   },
+//   {
+//     icon: "◍",
+//     title: "Unieke collecties",
+//     description:
+//       "Bijzondere meubels en accessoires die karakter toevoegen aan uw woning.",
+//   },
+//   {
+//     icon: "✓",
+//     title: "Betrouwbare service",
+//     description:
+//       "Heldere communicatie, zorgvuldige planning en begeleiding van idee tot oplevering.",
+//   },
+// ];
+
+
+const projects = [
+  {
+    title: "Woonkamer Kwatta",
+    location: "Paramaribo",
+    image:
+      "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    title: "Eetkamer Blauwgrond",
+    location: "Paramaribo-Noord",
+    image:
+      "https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    title: "Make-over Maretraite",
+    location: "Wanica",
+    image:
+      "https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    title: "Appartement Rainville",
+    location: "Commewijne",
+    image:
+      "https://images.unsplash.com/photo-1613545325278-f24b0cae1224?auto=format&fit=crop&w=1200&q=80",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <Hero />
+
+      <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+        <div className="grid grid-flow-col auto-cols-[84%] gap-5 overflow-x-auto pb-2 pr-4 [scrollbar-width:none] [-ms-overflow-style:none] sm:auto-cols-[48%] lg:grid-flow-row lg:auto-cols-auto lg:grid-cols-4 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
+          {categoryCards.map((category) => (
+            <div key={category.title} className="min-w-0">
+              <CategoryCard
+                title={category.title}
+                image={category.image}
+                href={category.href}
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-10 lg:py-16">
+        <SectionTitle
+          eyebrow="Waarom RUDISA"
+          title="Een complete en zorgeloze interieurervaring"
+          description="Wij combineren creativiteit, vakmanschap en persoonlijke aandacht in elk project."
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {whyRudisa.map((item) => (
+            <FeatureCard
+              key={item.title}
+              icon={item.icon}
+              title={item.title}
+              description={item.description}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          ))}
         </div>
-      </main>
-    </div>
+      </section> */}
+
+      <section className="bg-[var(--color-surface)] py-14 lg:py-16">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
+          <SectionTitle
+            eyebrow="Uitgelichte collectie"
+            title="Foto's uit de collectie"
+            description="De beelden hieronder komen rechtstreeks uit uw lokale productmap in public/images."
+          />
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {featuredProducts.slice(0, 6).map((product) => (
+              <ProductSliderCard
+                key={product.slug}
+                product={product}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-10 lg:py-16">
+        <SectionTitle
+          eyebrow="Projecten"
+          title="Recent gerealiseerde interieurs"
+          description="Van losse ruimtes tot volledige make-overs met een doordachte stijlvisie."
+        />
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {projects.map((project) => (
+            <ProjectCard
+              key={project.title}
+              title={project.title}
+              location={project.location}
+              image={project.image}
+            />
+          ))}
+        </div>
+      </section>
+
+      <CTASection
+        title="Op zoek naar een interieur dat echt bij u past?"
+        description="Maak een afspraak voor persoonlijk advies of kom de sfeer van onze showroom zelf ervaren."
+      />
+    </>
   );
 }

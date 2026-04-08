@@ -1,0 +1,11 @@
+{
+  "total": 159,
+  "byCategory": {
+    "reject/ads": 41,
+    "showroom/general": 117,
+    "categories/verlichting": 1
+  },
+  "adsDetected": 41,
+  "duplicatesDetected": 0,
+  "defaultedToShowroom": 117
+}
